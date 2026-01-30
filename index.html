@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+   
+    <h1>stop watch</h1>
+    <div class="timer" id="ref">
+       00:00:00
+    </div>
+    <div>
+        <button class="btn btn-success" onclick="start();">Start</button>
+        <button class="btn btn-danger" onclick="stop();">Stop</button>
+        <button class="btn btn-primary" onclick="reset();">Reset</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+   
+   <script>
+
+   let milSec=0;
+   let sec=0;
+   let min=0;
+   let interval=null;
+   let refElem=document.getElementById("ref");
+   let isStarted=false;    
+     function start(){
+    if(isStarted==true){
+        return;
+    }
+    isStarted=true;
+    interval=setInterval(function(){
+        milSec+=100;
+        if(milSec>=1000){
+            sec++;
+            milSec=0;
+        }
+        if(sec>=60){
+            min++;
+            sec=0;
+            milSec=0;
+        }
+        refElem.innerText=`${min}:${sec}:${milSec}`
+    },100)
+
+}
+function stop(){
+    clearInterval(interval);
+}
+
+function reset(){
+    clearInterval(interval);
+    milSec=0;
+    sec=0;
+    min=0;
+    refElem.innerText = `${min}:${sec}:${milSec}`
+}
+
+    </script>
+</body>
+</html>
